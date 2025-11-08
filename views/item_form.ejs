@@ -1,31 +1,35 @@
 <h1><%= title %></h1>
 <% if (errors) { %>
-  <ul>
-    <% errors.forEach(error => { %>
-      <li><%= error.msg %></li>
-    <% }); %>
-  </ul>
+  <div class="alert alert-danger" role="alert">
+    <ul>
+      <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+      <% }); %>
+    </ul>
+  </div>
 <% } %>
 <form method="POST" action="">
-  <div>
+  <div class="form-group">
     <label for="name">Item Name:</label>
-    <input type="text" id="name" name="name" required value="<%= item ? item.name : '' %>">
+    <input type="text" id="name" name="name" class="form-control" required value="<%= item ? item.name : '' %>">
   </div>
-  <div>
+  <div class="form-group">
     <label for="description">Description:</label>
-    <textarea id="description" name="description"><%= item ? item.description : '' %></textarea>
+    <textarea id="description" name="description" class="form-control"><%= item ? item.description : '' %></textarea>
   </div>
-  <div>
-    <label for="price">Price:</label>
-    <input type="number" id="price" name="price" step="0.01" required value="<%= item ? item.price : '' %>">
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label for="price">Price:</label>
+      <input type="number" id="price" name="price" step="0.01" class="form-control" required value="<%= item ? item.price : '' %>">
+    </div>
+    <div class="form-group col-md-6">
+      <label for="stock">Stock:</label>
+      <input type="number" id="stock" name="stock" class="form-control" required value="<%= item ? item.stock : '' %>">
+    </div>
   </div>
-  <div>
-    <label for="stock">Stock:</label>
-    <input type="number" id="stock" name="stock" required value="<%= item ? item.stock : '' %>">
-  </div>
-  <div>
+  <div class="form-group">
     <label for="category_id">Category:</label>
-    <select id="category_id" name="category_id" required>
+    <select id="category_id" name="category_id" class="form-control" required>
       <option value="">--Please choose a category--</option>
       <% categories.forEach(category => { %>
         <option value="<%= category.id %>" <%= item && item.category_id === category.id ? 'selected' : '' %>>
@@ -35,10 +39,10 @@
     </select>
   </div>
   <% if (item) { %>
-    <div>
+    <div class="form-group">
       <label for="admin_password">Admin Password (for update):</label>
-      <input type="password" id="admin_password" name="admin_password">
+      <input type="password" id="admin_password" name="admin_password" class="form-control">
     </div>
   <% } %>
-  <button type="submit">Submit</button>
+  <button type="submit" class="btn btn-primary">Submit</button>
 </form>

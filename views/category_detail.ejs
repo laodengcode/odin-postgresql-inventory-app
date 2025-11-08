@@ -1,17 +1,24 @@
-<h1><%= title %></h1>
-<p>
-  <a href="/categories/<%= category.id %>/update">Update Category</a> |
-  <a href="/categories/<%= category.id %>/delete">Delete Category</a>
-</p>
-<h2>Items in this Category</h2>
+<div class="card">
+  <div class="card-body">
+    <h1 class="card-title"><%= title %></h1>
+    <a href="/categories/<%= category.id %>/update" class="btn btn-warning">Update Category</a>
+    <a href="/categories/<%= category.id %>/delete" class="btn btn-danger">Delete Category</a>
+  </div>
+</div>
+
+<h2 class="mt-4">Items in this Category</h2>
 <% if (category_items.length) { %>
-  <ul>
+  <div class="list-group">
     <% category_items.forEach(item => { %>
-      <li>
-        <a href="/items/<%= item.id %>"><%= item.name %></a> (Price: $<%= item.price %>, Stock: <%= item.stock %>)
-      </li>
+      <a href="/items/<%= item.id %>" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1"><%= item.name %></h5>
+          <small>$<%= item.price %></small>
+        </div>
+        <p class="mb-1">Stock: <%= item.stock %></p>
+      </a>
     <% }); %>
-  </ul>
+  </div>
 <% } else { %>
   <p>There are no items in this category.</p>
 <% } %>

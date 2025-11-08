@@ -6,13 +6,10 @@
   </head>
   <body>
     <h1>Categories</h1>
-    <ul>
+    <div class="list-group">
       <% category_list.forEach(category => { %>
-        <li>
-          <a href="/categories/<%= category.id %>"><%= category.name %></a>
-        </li>
+        <a href="/categories/<%= category.id %>" class="list-group-item list-group-item-action"><%= category.name %></a>
       <% }); %>
-    </ul>
-    
-  </body>
+    </div>
+      </body>
 </html>

@@ -1,9 +1,14 @@
 <h1><%= title %></h1>
-<p><a href="/items/create">Create New Item</a></p>
-<ul>
+<p><a href="/items/create" class="btn btn-primary mb-3">Create New Item</a></p>
+<div class="list-group">
   <% item_list.forEach(item => { %>
-    <li>
-      <a href="/items/<%= item.id %>"><%= item.name %></a> (Category: <%= item.category_name %>, Price: $<%= item.price %>, Stock: <%= item.stock %>)
-    </li>
+    <a href="/items/<%= item.id %>" class="list-group-item list-group-item-action">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1"><%= item.name %></h5>
+        <small>$<%= item.price %></small>
+      </div>
+      <p class="mb-1">Category: <%= item.category_name %></p>
+      <small>Stock: <%= item.stock %></small>
+    </a>
   <% }); %>
-</ul>
+</div>

@@ -1,26 +1,34 @@
-<h1><%= title %>: <%= category.name %></h1>
-<% if (category_items.length) { %>
-  <p><strong>This category has items. Please delete or reassign these items before deleting the category.</strong></p>
-  <ul>
-    <% category_items.forEach(item => { %>
-      <li><a href="/items/<%= item.id %>"><%= item.name %></a></li>
-    <% }); %>
-  </ul>
-<% } else { %>
-  <p>Do you really want to delete this Category?</p>
-  <% if (errors) { %>
-    <ul>
-      <% errors.forEach(error => { %>
-        <li><%= error.msg %></li>
-      <% }); %>
-    </ul>
-  <% } %>
-  <form method="POST" action="">
-    <div>
-      <label for="admin_password">Admin Password:</label>
-      <input type="password" id="admin_password" name="admin_password" required>
-    </div>
-    <button type="submit">Delete</button>
-  </form>
-<% } %>
-<p><a href="/categories/<%= category.id %>">Cancel</a></p>
+<div class="card">
+  <div class="card-body">
+    <h1 class="card-title"><%= title %>: <%= category.name %></h1>
+    <% if (category_items.length) { %>
+      <div class="alert alert-warning" role="alert">
+        <strong>This category has items. Please delete or reassign these items before deleting the category.</strong>
+      </div>
+      <ul class="list-group">
+        <% category_items.forEach(item => { %>
+          <li class="list-group-item"><a href="/items/<%= item.id %>"><%= item.name %></a></li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <p>Do you really want to delete this Category?</p>
+      <% if (errors) { %>
+        <div class="alert alert-danger" role="alert">
+          <ul>
+            <% errors.forEach(error => { %>
+              <li><%= error.msg %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+      <form method="POST" action="">
+        <div class="form-group">
+          <label for="admin_password">Admin Password:</label>
+          <input type="password" id="admin_password" name="admin_password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    <% } %>
+    <a href="/categories/<%= category.id %>" class="btn btn-secondary mt-3">Cancel</a>
+  </div>
+</div>
