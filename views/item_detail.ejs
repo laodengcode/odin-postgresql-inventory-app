@@ -1,0 +1,9 @@
+<h1><%= title %></h1>
+<p><strong>Description:</strong> <%= item.description %></p>
+<p><strong>Category:</strong> <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></p>
+<p><strong>Price:</strong> $<%= item.price %></p>
+<p><strong>Stock:</strong> <%= item.stock %></p>
+<p>
+  <a href="/items/<%= item.id %>/update">Update Item</a> |
+  <a href="/items/<%= item.id %>/delete">Delete Item</a>
+</p>

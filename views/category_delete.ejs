@@ -1,0 +1,26 @@
+<h1><%= title %>: <%= category.name %></h1>
+<% if (category_items.length) { %>
+  <p><strong>This category has items. Please delete or reassign these items before deleting the category.</strong></p>
+  <ul>
+    <% category_items.forEach(item => { %>
+      <li><a href="/items/<%= item.id %>"><%= item.name %></a></li>
+    <% }); %>
+  </ul>
+<% } else { %>
+  <p>Do you really want to delete this Category?</p>
+  <% if (errors) { %>
+    <ul>
+      <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+  <form method="POST" action="">
+    <div>
+      <label for="admin_password">Admin Password:</label>
+      <input type="password" id="admin_password" name="admin_password" required>
+    </div>
+    <button type="submit">Delete</button>
+  </form>
+<% } %>
+<p><a href="/categories/<%= category.id %>">Cancel</a></p>

@@ -1,0 +1,17 @@
+<h1><%= title %>: <%= item.name %></h1>
+<p>Do you really want to delete this Item?</p>
+<% if (errors) { %>
+  <ul>
+    <% errors.forEach(error => { %>
+      <li><%= error.msg %></li>
+    <% }); %>
+  </ul>
+<% } %>
+<form method="POST" action="">
+  <div>
+    <label for="admin_password">Admin Password:</label>
+    <input type="password" id="admin_password" name="admin_password" required>
+  </div>
+  <button type="submit">Delete</button>
+</form>
+<p><a href="/items/<%= item.id %>">Cancel</a></p>

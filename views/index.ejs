@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1>Categories</h1>
+    <ul>
+      <% category_list.forEach(category => { %>
+        <li>
+          <a href="/categories/<%= category.id %>"><%= category.name %></a>
+        </li>
+      <% }); %>
+    </ul>
+    
+  </body>
+</html>

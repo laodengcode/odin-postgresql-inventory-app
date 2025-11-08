@@ -1,0 +1,17 @@
+<h1><%= title %></h1>
+<p>
+  <a href="/categories/<%= category.id %>/update">Update Category</a> |
+  <a href="/categories/<%= category.id %>/delete">Delete Category</a>
+</p>
+<h2>Items in this Category</h2>
+<% if (category_items.length) { %>
+  <ul>
+    <% category_items.forEach(item => { %>
+      <li>
+        <a href="/items/<%= item.id %>"><%= item.name %></a> (Price: $<%= item.price %>, Stock: <%= item.stock %>)
+      </li>
+    <% }); %>
+  </ul>
+<% } else { %>
+  <p>There are no items in this category.</p>
+<% } %>
